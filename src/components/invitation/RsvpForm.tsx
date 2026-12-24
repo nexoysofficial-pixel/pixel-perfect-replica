@@ -22,7 +22,7 @@ export function RsvpForm() {
   const save = useServerFn(submitRsvp);
   const reducedMotion = useReducedMotion();
   const mutation = useMutation({
-    mutationFn: save,
+    mutationFn: (input: RsvpFormValues) => save({ data: input }),
     onSuccess: (_, valuesSent) => setSubmitted(valuesSent),
   });
 
@@ -95,6 +95,10 @@ export function RsvpForm() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="rsvp-company">Leave this field empty</label>
+              <input id="rsvp-company" tabIndex={-1} autoComplete="off" value={values.trap ?? ""} onChange={(event) => setValues({ ...values, trap: event.target.value })} />
+            </div>
             <div>
               <label htmlFor="guest-name" className="mb-2 block text-[10px] font-semibold tracking-[0.2em] text-primary uppercase">Guest name</label>
               <input

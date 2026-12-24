@@ -18,6 +18,7 @@ export const rsvpSchema = z.object({
     .string()
     .trim()
     .max(1000, "Please keep your message under 1,000 characters."),
+  trap: z.string().max(200).optional(),
 });
 
 export type RsvpFormValues = z.infer<typeof rsvpSchema>;

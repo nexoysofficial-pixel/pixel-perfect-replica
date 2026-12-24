@@ -513,7 +513,9 @@ function CameraRig({ opening, reducedMotion }: { opening: boolean; reducedMotion
     const safeDelta = Math.min(delta, 0.05);
     const targetX = reducedMotion ? 0 : state.pointer.x * 0.42;
     const targetY = 2.65 + (reducedMotion ? 0 : state.pointer.y * 0.18);
-    const targetZ = opening ? 8.7 : 12;
+    const portraitScale = Math.max(1, 1.12 / state.viewport.aspect);
+    const targetZ = (opening ? 8.7 : 12) * portraitScale;
+    if (reducedMotion) state.camera.position.z = targetZ;
     state.camera.position.x = THREE.MathUtils.damp(state.camera.position.x, targetX, 2, safeDelta);
     state.camera.position.y = THREE.MathUtils.damp(state.camera.position.y, targetY, 2, safeDelta);
     state.camera.position.z = THREE.MathUtils.damp(
@@ -545,7 +547,7 @@ function SceneContent({
 
   useFrame(() => {
     frames.current += 1;
-    if (frames.current === 3) onReady();
+    if (frames.current === 1) onReady();
   });
 
   return (
@@ -597,6 +599,7 @@ export default function PalaceScene({
   return (
     <Canvas
       shadows
+      frameloop={reducedMotion ? "demand" : "always"}
       dpr={[1, 1.5]}
       camera={{ position: [0, 2.65, 12], fov: 43, near: 0.5, far: 60 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
